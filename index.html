@@ -7,9 +7,10 @@
 
     <title>SensorStream | Environment Monitoring</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- GitHub Pages CSS -->
+    <link rel="stylesheet" href="./static/css/style.css">
 
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -31,11 +32,11 @@
         <nav class="navigation">
             <p class="nav-heading">MENU</p>
 
-            <a href="/" class="nav-link active">
+            <a href="./" class="nav-link active">
                 <span>▦</span> Dashboard
             </a>
 
-            <a href="/history" class="nav-link">
+            <a href="./history.html" class="nav-link">
                 <span>◷</span> Sensor History
             </a>
 
@@ -54,6 +55,7 @@
                     <small>Simulation Active</small>
                 </div>
             </div>
+
             <p>SensorStream v1.0.0</p>
         </div>
 
@@ -70,6 +72,7 @@
             </div>
 
             <div class="topbar-right">
+
                 <div class="live-status">
                     <span class="online-dot"></span>
                     LIVE MONITORING
@@ -79,6 +82,7 @@
                     <div class="profile-avatar">SS</div>
                     <span>Administrator</span>
                 </div>
+
             </div>
 
         </header>
@@ -102,6 +106,7 @@
         <section class="sensor-grid">
 
             <div class="sensor-card temperature-card">
+
                 <div class="sensor-card-top">
                     <div class="sensor-icon">🌡️</div>
                     <span class="sensor-label">TEMPERATURE</span>
@@ -114,9 +119,11 @@
                     <span>Normal range: 18–35 °C</span>
                     <span id="temperatureStatus" class="status-badge">Waiting</span>
                 </div>
+
             </div>
 
             <div class="sensor-card humidity-card">
+
                 <div class="sensor-card-top">
                     <div class="sensor-icon">💧</div>
                     <span class="sensor-label">HUMIDITY</span>
@@ -129,9 +136,11 @@
                     <span>Normal range: 30–75%</span>
                     <span id="humidityStatus" class="status-badge">Waiting</span>
                 </div>
+
             </div>
 
             <div class="sensor-card air-card">
+
                 <div class="sensor-card-top">
                     <div class="sensor-icon">🌫️</div>
                     <span class="sensor-label">AIR QUALITY</span>
@@ -144,9 +153,11 @@
                     <span>Target: Below 100 AQI</span>
                     <span id="airQualityStatus" class="status-badge">Waiting</span>
                 </div>
+
             </div>
 
             <div class="sensor-card light-card">
+
                 <div class="sensor-card-top">
                     <div class="sensor-icon">☀️</div>
                     <span class="sensor-label">LIGHT INTENSITY</span>
@@ -159,6 +170,7 @@
                     <span>Simulated light level</span>
                     <span id="lightStatus" class="status-badge">Waiting</span>
                 </div>
+
             </div>
 
         </section>
@@ -167,31 +179,37 @@
         <section class="charts-grid">
 
             <div class="panel temperature-panel">
+
                 <div class="panel-header">
                     <div>
                         <h3>Temperature Analytics</h3>
                         <p>Live temperature variations</p>
                     </div>
+
                     <span class="chart-tag">LIVE</span>
                 </div>
 
                 <div class="chart-container">
                     <canvas id="temperatureChart"></canvas>
                 </div>
+
             </div>
 
             <div class="panel humidity-panel">
+
                 <div class="panel-header">
                     <div>
                         <h3>Humidity Analytics</h3>
                         <p>Live humidity variations</p>
                     </div>
+
                     <span class="chart-tag">LIVE</span>
                 </div>
 
                 <div class="chart-container">
                     <canvas id="humidityChart"></canvas>
                 </div>
+
             </div>
 
         </section>
@@ -200,6 +218,7 @@
         <section class="bottom-grid">
 
             <div class="panel activity-panel">
+
                 <div class="panel-header">
                     <div>
                         <h3>System Information</h3>
@@ -226,24 +245,29 @@
                     <span>Total Readings</span>
                     <strong id="totalReadings">0</strong>
                 </div>
+
             </div>
 
             <div class="panel alerts-panel">
+
                 <div class="panel-header">
                     <div>
                         <h3>Environmental Alerts</h3>
                         <p>Current sensor notifications</p>
                     </div>
+
                     <span class="alert-count" id="alertCount">0</span>
                 </div>
 
                 <div id="alertsContainer" class="alerts-container">
                     <p class="empty-alert">Waiting for sensor data...</p>
                 </div>
+
             </div>
 
         </section>
 
+        <!-- Footer -->
         <footer class="footer">
             <p>© 2026 SensorStream | Real-Time IoT Environment Monitoring System</p>
             <p>Powered by Python & Flask</p>
@@ -253,7 +277,8 @@
 
 </div>
 
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<!-- GitHub Pages JavaScript -->
+<script src="./static/js/script.js"></script>
 
 </body>
 </html>
