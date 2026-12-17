@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sensor History | SensorStream</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SensorStream</h2>
+                <span>IoT Monitoring</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <p class="nav-heading">MENU</p>
+
+            <a href="/" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/history" class="nav-link active">
+                <span>◷</span> Sensor History
+            </a>
+
+            <p class="nav-heading system-heading">SYSTEM</p>
+
+            <div class="nav-link">
+                <span>⚙</span> Monitoring
+            </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-indicator">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <small>Simulation Active</small>
+                </div>
+            </div>
+            <p>SensorStream v1.0.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Sensor History</h1>
+                <p>Review previously recorded environmental readings.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span class="online-dot"></span>
+                    DATABASE CONNECTED
+                </div>
+
+                <a href="/" class="back-button">← Dashboard</a>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Historical Sensor Data</h2>
+                <p>Stored environmental monitoring records.</p>
+            </div>
+
+            <div class="last-updated">
+                <span>Total Records Displayed</span>
+                <strong>{{ readings|length }}</strong>
+            </div>
+        </section>
+
+        <!-- History Summary -->
+        <section class="sensor-grid history-summary">
+
+            <div class="sensor-card">
+                <div class="sensor-card-top">
+                    <span class="sensor-label">TOTAL RECORDS</span>
+                    <span class="sensor-icon">📊</span>
+                </div>
+                <h2>{{ readings|length }}</h2>
+                <p>Stored sensor readings</p>
+            </div>
+
+            <div class="sensor-card">
+                <div class="sensor-card-top">
+                    <span class="sensor-label">DATA SOURCE</span>
+                    <span class="sensor-icon">🔌</span>
+                </div>
+                <h2>Virtual</h2>
+                <p>Simulated sensor environment</p>
+            </div>
+
+        </section>
+
+        <!-- History Table -->
+        <section class="panel history-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Recorded Sensor Readings</h3>
+                    <p>Latest records appear first.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                            <th>Air Quality</th>
+                            <th>Light Intensity</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for reading in readings %}
+
+                        <tr>
+                            <td>#{{ reading.id }}</td>
+
+                            <td>
+                                {{ "%.2f"|format(reading.temperature) }} °C
+                            </td>
+
+                            <td>
+                                {{ "%.2f"|format(reading.humidity) }} %
+                            </td>
+
+                            <td>
+                                {{ "%.2f"|format(reading.air_quality) }} AQI
+                            </td>
+
+                            <td>
+                                {{ "%.2f"|format(reading.light_intensity) }} lux
+                            </td>
+
+                            <td>
+                                {{ reading.timestamp }}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty-table">
+                                No sensor readings available yet.
+                                Start the monitoring system to generate data.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 SensorStream | Real-Time IoT Environment Monitoring System</p>
+            <p>Powered by Python & SQLite</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

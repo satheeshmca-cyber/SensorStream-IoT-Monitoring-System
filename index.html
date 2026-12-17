@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SensorStream | Environment Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SensorStream</h2>
+                <span>IoT Monitoring</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <p class="nav-heading">MENU</p>
+
+            <a href="/" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/history" class="nav-link">
+                <span>◷</span> Sensor History
+            </a>
+
+            <p class="nav-heading system-heading">SYSTEM</p>
+
+            <div class="nav-link">
+                <span>⚙</span> Monitoring
+            </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-indicator">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <small>Simulation Active</small>
+                </div>
+            </div>
+            <p>SensorStream v1.0.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Environment Dashboard</h1>
+                <p>Monitor your environmental conditions in real time.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span class="online-dot"></span>
+                    LIVE MONITORING
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">SS</div>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Overview -->
+        <section class="welcome-section">
+
+            <div>
+                <h2>Environmental Overview</h2>
+                <p>Real-time virtual sensor monitoring and analytics.</p>
+            </div>
+
+            <div class="last-updated">
+                <span>Last Updated</span>
+                <strong id="lastUpdated">Waiting for data...</strong>
+            </div>
+
+        </section>
+
+        <!-- Sensor Cards -->
+        <section class="sensor-grid">
+
+            <div class="sensor-card temperature-card">
+                <div class="sensor-card-top">
+                    <div class="sensor-icon">🌡️</div>
+                    <span class="sensor-label">TEMPERATURE</span>
+                </div>
+
+                <h2 id="temperature">-- °C</h2>
+                <p>Environmental temperature</p>
+
+                <div class="sensor-footer">
+                    <span>Normal range: 18–35 °C</span>
+                    <span id="temperatureStatus" class="status-badge">Waiting</span>
+                </div>
+            </div>
+
+            <div class="sensor-card humidity-card">
+                <div class="sensor-card-top">
+                    <div class="sensor-icon">💧</div>
+                    <span class="sensor-label">HUMIDITY</span>
+                </div>
+
+                <h2 id="humidity">-- %</h2>
+                <p>Relative humidity level</p>
+
+                <div class="sensor-footer">
+                    <span>Normal range: 30–75%</span>
+                    <span id="humidityStatus" class="status-badge">Waiting</span>
+                </div>
+            </div>
+
+            <div class="sensor-card air-card">
+                <div class="sensor-card-top">
+                    <div class="sensor-icon">🌫️</div>
+                    <span class="sensor-label">AIR QUALITY</span>
+                </div>
+
+                <h2 id="airQuality">-- AQI</h2>
+                <p>Simulated air quality index</p>
+
+                <div class="sensor-footer">
+                    <span>Target: Below 100 AQI</span>
+                    <span id="airQualityStatus" class="status-badge">Waiting</span>
+                </div>
+            </div>
+
+            <div class="sensor-card light-card">
+                <div class="sensor-card-top">
+                    <div class="sensor-icon">☀️</div>
+                    <span class="sensor-label">LIGHT INTENSITY</span>
+                </div>
+
+                <h2 id="lightIntensity">-- lux</h2>
+                <p>Ambient light level</p>
+
+                <div class="sensor-footer">
+                    <span>Simulated light level</span>
+                    <span id="lightStatus" class="status-badge">Waiting</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-grid">
+
+            <div class="panel temperature-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Temperature Analytics</h3>
+                        <p>Live temperature variations</p>
+                    </div>
+                    <span class="chart-tag">LIVE</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel humidity-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Humidity Analytics</h3>
+                        <p>Live humidity variations</p>
+                    </div>
+                    <span class="chart-tag">LIVE</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="humidityChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Bottom Panels -->
+        <section class="bottom-grid">
+
+            <div class="panel activity-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>System Information</h3>
+                        <p>Monitoring system overview</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <span>System Status</span>
+                    <strong class="text-success">● Online</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Data Source</span>
+                    <strong>Virtual Sensors</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Update Interval</span>
+                    <strong>3 Seconds</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Total Readings</span>
+                    <strong id="totalReadings">0</strong>
+                </div>
+            </div>
+
+            <div class="panel alerts-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Environmental Alerts</h3>
+                        <p>Current sensor notifications</p>
+                    </div>
+                    <span class="alert-count" id="alertCount">0</span>
+                </div>
+
+                <div id="alertsContainer" class="alerts-container">
+                    <p class="empty-alert">Waiting for sensor data...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 SensorStream | Real-Time IoT Environment Monitoring System</p>
+            <p>Powered by Python & Flask</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
